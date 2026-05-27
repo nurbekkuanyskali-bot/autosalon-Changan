@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Автосалон</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #1f2a44;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .links {
+            text-align: center;
+            margin: 15px;
+        }
+
+        .links a {
+            margin: 10px;
+            padding: 10px 15px;
+            background: #1f2a44;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 250px;
+            margin: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #1f2a44;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚗 Автосалон</h1>
+</header>
+
+<div class="links">
+    <a href="/">🏠 Басты бет</a>
+    <a href="/credit">💳 Кредит калькулятор</a>
+</div>
+
+<div class="container">
+
+    {% for car in cars %}
+    <div class="card">
+        <img src="{{ url_for('static', filename=car.image) }}">
+        <h3>{{ car.name }}</h3>
+        <p>{{ car.price }} ₸</p>
+        <a class="btn" href="/car/{{ car.id }}">Көру</a>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Кредит калькулятор</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(135deg, #1f2a44, #3a4a6b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CARD */
+.box {
+    width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* TITLE */
+h1 {
+    color: #1f2a44;
+    margin-bottom: 20px;
+}
+
+/* SELECT & INPUT */
+select, input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+select:focus, input:focus {
+    border-color: #ff6600;
+    box-shadow: 0 0 5px rgba(255,102,0,0.5);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e85c00;
+    transform: scale(1.03);
+}
+
+/* RESULT */
+.result {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1f2a44;
+}
+
+/* LINK */
+a {
+    display: block;
+    margin-top: 15px;
+    color: #1f2a44;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ff6600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>💳 Кредит калькулятор</h1>
+
+<!-- CAR SELECT -->
+<select id="carSelect" onchange="setPrice()">
+    <option value="">🚗 Көлік таңда</option>
+    {% for car in cars %}
+    <option value="{{ car.price }}">
+        {{ car.name }} — {{ car.price }} ₸
+    </option>
+    {% endfor %}
+</select>
+
+<!-- PRICE -->
+<input id="price" placeholder="Бағасы (авто толады)" readonly>
+
+<!-- DOWN PAYMENT -->
+<input id="down" placeholder="Бастапқы жарна">
+
+<!-- YEARS -->
+<select id="years">
+    <option value="1">1 жыл</option>
+    <option value="2">2 жыл</option>
+    <option value="3">3 жыл</option>
+    <option value="4">4 жыл</option>
+    <option value="5">5 жыл</option>
+    <option value="6">6 жыл</option>
+    <option value="7">7 жыл</option>
+</select>
+
+<!-- PERCENT -->
+<input id="percent" placeholder="Жылдық пайыз (%)" value="12">
+
+<button onclick="calc()">Есептеу</button>
+
+<div class="result" id="result"></div>
+
+<a href="/">← Басты бет</a>
+
+</div>
+
+<script>
+
+function setPrice() {
+    document.getElementById("price").value =
+        document.getElementById("carSelect").value;
+}
+
+function calc() {
+    let price = +document.getElementById("price").value;
+    let down = +document.getElementById("down").value;
+    let years = +document.getElementById("years").value;
+    let percent = +document.getElementById("percent").value;
+
+    let months = years * 12;
+    let loan = price - down;
+    let r = percent / 100 / 12;
+
+    let pay = (loan * r) / (1 - Math.pow(1 + r, -months));
+
+    if (!pay || pay < 0) {
+        document.getElementById("result").innerHTML =
+            "❌ Дұрыс мәлімет енгіз";
+    } else {
+        document.getElementById("result").innerHTML =
+            "💰 Ай сайын: " + pay.toFixed(0) + " ₸";
+    }
+}
+
+</script>
+
+</body>
+</html>
